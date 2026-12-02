@@ -38,8 +38,10 @@ jobs:
           AWS_EC2_METADATA_DISABLED: "true"
           SHADOW_HUNTER_HARNESS_ARN: ""
         run: python -m pytest -q tests/test_security_recovery_e2e.py tests/test_agentcore_recovery.py
-      - name: Test sponsor boundaries and regression suite
-        run: python -m pytest -q
+      # Browser E2E tests (including their HTTP checks) run in browser-e2e,
+      # where pytest-playwright and Chromium are installed. Both jobs must pass.
+      - name: Test sponsor boundaries and non-browser regression suite
+        run: python -m pytest -q --ignore=tests/e2e
       - name: Validate tracked repository files
         run: python scripts/validate-repo.py
       - name: Run autonomous synthetic Red/Blue evaluation twice and verify reproducibility
